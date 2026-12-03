@@ -1,19 +1,42 @@
 {
-  "name": "oasis-tmp",
+  "name": "oasis-elysium",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "contracts:build": "cd contracts && forge build",
+    "contracts:test": "cd contracts && forge test",
+    "abi:export": "pnpm contracts:build && tsx scripts/export-abi.ts",
+    "db:validate": "tsx scripts/validate-migrations.ts",
+    "indexer": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/indexer.ts",
+    "local:chain": "tsx scripts/local-chain.ts",
+    "check": "pnpm typecheck && pnpm lint && pnpm test && pnpm contracts:test && pnpm build",
+    "photos:sync": "tsx scripts/sync-photos.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.10",
+    "@supabase/supabase-js": "^2.120.0",
+    "@tanstack/react-query": "^5.108.4",
+    "motion": "^12.43.0",
     "next": "16.4.6",
     "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "react-dom": "19.3.0",
+    "react-hook-form": "^7.92.0",
+    "server-only": "^0.0.1",
+    "viem": "^2.58.8",
+    "wagmi": "^2.19.5",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.6.1",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -21,7 +44,9 @@
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
   "packageManager": "pnpm@12.8.1"
 }

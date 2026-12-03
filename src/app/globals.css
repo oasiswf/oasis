@@ -1,26 +1,319 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import "../styles/tokens.css";
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-deep: var(--background-deep);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-elevated: var(--bg-elevated);
+  --color-soft: var(--bg-soft);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-soft: var(--foreground-soft);
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+  --color-line: var(--border);
+  --color-line-strong: var(--border-strong);
+  --color-line-hover: var(--border-hover);
+  --color-elysium: var(--elysium);
+  --color-elysium-bright: var(--elysium-bright);
+  --color-elysium-soft: var(--elysium-soft);
+  --color-elysium-ink: var(--elysium-ink);
+  --color-accent-muted: var(--accent-muted);
+  --color-luxury: var(--luxury);
+  --color-luxury-soft: var(--luxury-soft);
+  --color-settling: var(--status-settling);
+  --color-exited: var(--status-exited);
+  --color-ink: var(--ink);
+  --color-on-ink: var(--on-ink);
+  --color-dark: var(--dark);
+  --color-dark-surface: var(--dark-surface);
+  --color-dark-surface-2: var(--dark-surface-2);
+  --color-dark-line: var(--dark-border);
+  --color-dark-muted: var(--dark-muted);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-serif), "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --shadow-card: var(--shadow-card);
+  --shadow-lift: var(--shadow-lift);
+  --shadow-dark: var(--shadow-dark);
+  --ease-out-expo: var(--ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  border-color: var(--border);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 112px;
+  background: var(--bg-primary);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--on-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-oasis {
+    width: 100%;
+    max-width: 1320px;
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+  @media (min-width: 640px) {
+    .container-oasis {
+      padding-inline: 24px;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container-oasis {
+      padding-inline: 40px;
+    }
+  }
+
+  /* Editorial serif. Single-weight face: never synthesise bold. */
+  .font-display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-synthesis: none;
+    letter-spacing: -0.015em;
+  }
+  .font-display em,
+  .serif-italic {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-synthesis: none;
+  }
+
+  .eyebrow {
+    font-size: 10.5px;
+    line-height: 1;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  /* Terminal micro-typography */
+  .terminal {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .panel {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.01)), var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+  }
+
+  .glass-dark {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.015));
+    border: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+  }
+
+  .hairline {
+    height: 1px;
+    background: var(--border);
+  }
+
+  .mint-line {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent-muted) 20%, var(--accent) 50%, var(--accent-muted) 80%, transparent);
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .interactive-border {
+    transition: border-color var(--dur) var(--ease-out), background-color var(--dur) var(--ease-out);
+  }
+  .interactive-border:hover {
+    border-color: var(--border-hover);
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ── Atmosphere ──────────────────────────────────────────────────────────────
+   Original Oasis environments: gallery spotlights, vault stone, brushed metal, mist. */
+.atmosphere-vault {
+  background:
+    radial-gradient(40% 55% at 68% 18%, rgba(244, 242, 234, 0.07), transparent 70%),
+    radial-gradient(60% 40% at 70% 100%, rgba(143, 240, 180, 0.05), transparent 70%),
+    radial-gradient(120% 90% at 50% 0%, #121512 0%, #070807 70%);
+}
+.atmosphere-gallery {
+  background:
+    radial-gradient(70% 60% at 50% 0%, rgba(244, 242, 234, 0.05), transparent 65%),
+    linear-gradient(180deg, #0c0e0c 0%, #070807 100%);
+}
+.brushed-metal {
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 3px),
+    linear-gradient(180deg, #151815, #0c0e0c);
+}
+.mist {
+  background: radial-gradient(60% 50% at 50% 100%, rgba(200, 210, 200, 0.06), transparent 70%);
+}
+.orbit-bg {
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgba(143, 240, 180, 0.09), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgba(155, 141, 103, 0.07), transparent 60%),
+    var(--bg-secondary);
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='0.6'/></svg>");
+  mix-blend-mode: overlay;
+}
+
+/* ── Motion ─────────────────────────────────────────────────────────────── */
+@keyframes oasis-ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (min-width: 768px) {
+  .ticker-track {
+    animation: oasis-ticker 70s linear infinite;
+  }
+  .ticker-track:hover {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes oasis-sheen {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(250%);
+  }
+}
+.progress-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  animation: oasis-sheen 3.2s var(--ease-out) infinite;
+}
+
+@keyframes oasis-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  50% {
+    opacity: 0.6;
+    box-shadow: 0 0 0 4px transparent;
+  }
+}
+.live-dot {
+  animation: oasis-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes oasis-skeleton {
+  0% {
+    background-position: 100% 0;
+  }
+  100% {
+    background-position: -100% 0;
+  }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+  background-size: 200% 100%;
+  animation: oasis-skeleton 1.6s ease-in-out infinite;
+  border-radius: 6px;
+}
+
+/* CSS-only entrance: content is visible without JavaScript (no hydration-gated LCP). */
+@keyframes oasis-reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.reveal-up {
+  animation: oasis-reveal-up 0.9s var(--ease-out) both;
+}
+
+@keyframes oasis-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.draw-line {
+  transform-origin: left;
+  animation: oasis-draw 1.4s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .progress-sheen::after,
+  .ticker-track {
+    animation: none !important;
+  }
 }

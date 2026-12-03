@@ -39,3 +39,21 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# oasis local data store (dev / e2e only)
+/.data/
+
+# foundry
+/contracts/out/
+/contracts/cache/
+/contracts/broadcast/*/31337/
+/contracts/broadcast/**/dry-run/
+
+# playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+
+/.next-e2e/

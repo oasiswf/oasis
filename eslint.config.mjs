@@ -5,13 +5,26 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
-  // Override default ignores of eslint-config-next.
+  {
+    rules: {
+      "@typescript-eslint/no-unused-vars": [
+        "warn",
+        { argsIgnorePattern: "^_", varsIgnorePattern: "^_", destructuredArrayIgnorePattern: "^_" },
+      ],
+    },
+  },
   globalIgnores([
-    // Default ignores of eslint-config-next:
     ".next/**",
+    ".next-e2e/**",
+    ".data/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Solidity workspace (vendored OpenZeppelin / forge-std JS is not ours to lint)
+    "contracts/**",
+    "playwright-report/**",
+    "test-results/**",
+    "src/lib/contracts/abi.generated.ts",
   ]),
 ]);
 

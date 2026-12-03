@@ -1,0 +1,87 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Oasis design tokens — the ONLY place colours, type and spacing scales live.
+   Dark market environment · editorial serif · terminal-grade data.
+   Mint = live / confirmed / interactive / Elysium. Bronze = luxury / upcoming.
+   ───────────────────────────────────────────────────────────────────────────── */
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --bg-primary: #070807;
+  --bg-secondary: #0c0e0c;
+  --bg-elevated: #111411;
+  --bg-soft: #171a17;
+
+  /* Text */
+  --text-primary: #f4f2ea;
+  --text-secondary: #a8aaa3;
+  --text-muted: #6e726c;
+
+  /* Elysium accent — used sparingly */
+  --accent: #8ff0b4;
+  --accent-bright: #b3ffd0;
+  --accent-muted: #41664f;
+  --accent-tint: rgba(143, 240, 180, 0.08);
+  --accent-glow: rgba(143, 240, 180, 0.28);
+
+  /* Luxury accent */
+  --luxury: #9b8d67;
+  --luxury-soft: #4c4533;
+
+  /* Status */
+  --status-settling: #8a98a3;
+  --status-exited: #e9e4d4;
+  --status-danger: #d9786f;
+  --status-danger-tint: rgba(217, 120, 111, 0.1);
+  --status-warn-tint: rgba(155, 141, 103, 0.12);
+
+  /* Lines */
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --border-hover: rgba(143, 240, 180, 0.3);
+
+  /* Inverse (ivory) — primary buttons */
+  --ink: #f4f2ea;
+  --on-ink: #070807;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+
+  /* Elevation (very restrained on dark) */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 40px -28px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -30px rgba(0, 0, 0, 0.9);
+  --shadow-dark: 0 40px 80px -40px rgba(0, 0, 0, 0.9);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 320ms;
+  --dur-slow: 900ms;
+
+  /* ── Legacy aliases (kept so existing components inherit the new system) ── */
+  --background: var(--bg-primary);
+  --background-deep: var(--bg-secondary);
+  --surface: var(--bg-elevated);
+  --surface-2: var(--bg-secondary);
+  --foreground: var(--text-primary);
+  --foreground-soft: #d9d7cf;
+  --muted: var(--text-muted);
+  --muted-strong: var(--text-secondary);
+  --elysium: var(--accent);
+  --elysium-bright: var(--accent-bright);
+  --elysium-soft: var(--accent-tint);
+  --elysium-ink: var(--accent);
+  --elysium-glow: var(--accent-glow);
+  --dark: var(--bg-primary);
+  --dark-surface: var(--bg-elevated);
+  --dark-surface-2: var(--bg-soft);
+  --dark-border: var(--border);
+  --dark-muted: var(--text-secondary);
+  --danger: var(--status-danger);
+  --danger-soft: var(--status-danger-tint);
+  --warn: var(--luxury);
+  --warn-soft: var(--status-warn-tint);
+}
