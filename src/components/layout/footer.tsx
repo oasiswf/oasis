@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { OasisLockup } from "@/components/brand/oasis-logo";
+import { XLogo } from "@/components/ui/icons";
 import { ElysiumBadge } from "@/components/ui/primitives";
 import { ELYSIUM_CHAIN_ID, explorer } from "@/lib/chains/elysium";
 import { publicEnv } from "@/lib/env";
@@ -45,7 +46,7 @@ const COLUMNS: { title: string; links: FooterLink[] }[] = [
     links: [
       { href: explorer.home(), label: "Elysium Explorer", external: true },
       { href: "/elysium", label: `Chain ${ELYSIUM_CHAIN_ID}` },
-      ...(publicEnv.xUrl ? [{ href: publicEnv.xUrl, label: "X / Twitter", external: true }] : []),
+      ...(publicEnv.xUrl ? [{ href: publicEnv.xUrl, label: "X · @oasiselysium", external: true }] : []),
     ],
   },
 ];
@@ -65,7 +66,20 @@ export function Footer() {
             <OasisLockup width={132} />
             <p className="mt-4 font-display text-[22px] leading-snug text-foreground">The market for rare assets on Elysium.</p>
             <p className="mt-3 text-[12.5px] leading-relaxed text-muted-strong">Curated real-world assets. Fractional onchain ownership.</p>
-            <ElysiumBadge className="mt-5" />
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <ElysiumBadge />
+              {publicEnv.xUrl && (
+                <a
+                  href={publicEnv.xUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Oasis on X (opens in a new tab)"
+                  className="inline-flex h-8 items-center gap-2 rounded-full border border-line px-3 text-[12px] text-muted-strong transition-colors hover:text-foreground"
+                >
+                  <XLogo size={11} /> @oasiselysium
+                </a>
+              )}
+            </div>
           </div>
           {COLUMNS.map((col) => (
             <div key={col.title}>

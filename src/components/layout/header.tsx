@@ -111,7 +111,7 @@ export function Header() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Oasis on X (opens in a new tab)"
-                className="hidden size-8 place-items-center rounded-full border border-line text-muted-strong transition-colors hover:text-foreground sm:grid"
+                className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-muted-strong transition-colors hover:text-foreground"
               >
                 <XLogo size={12} />
               </a>

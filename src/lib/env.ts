@@ -31,7 +31,8 @@ export const publicEnv = {
   walletConnectProjectId: process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID || undefined,
   supabaseUrl: optionalUrl(process.env.NEXT_PUBLIC_SUPABASE_URL),
   supabaseAnonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || undefined,
-  xUrl: optionalUrl(process.env.NEXT_PUBLIC_X_URL),
+  /** Official Oasis X account; NEXT_PUBLIC_X_URL overrides it. */
+  xUrl: optionalUrl(process.env.NEXT_PUBLIC_X_URL) ?? "https://x.com/oasiselysium",
   oasisTokenAddress: optionalAddress(process.env.NEXT_PUBLIC_OASIS_TOKEN_ADDRESS),
   /** Enables the deterministic mock wallet used by Playwright. Never set in production. */
   e2e: process.env.NEXT_PUBLIC_E2E === "1",
