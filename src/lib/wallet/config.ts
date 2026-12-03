@@ -35,12 +35,12 @@ function buildConnectors(): CreateConnectorFn[] {
           name: "Oasis",
           description: "Fractional RWA pools on Elysium",
           url: publicEnv.appUrl,
-          icons: [`${publicEnv.appUrl}/brand/oasis-mark.svg`],
+          icons: [`${publicEnv.appUrl}/brand/oasis-app-icon.png`],
         },
       }),
     );
   }
-  connectors.push(coinbaseWallet({ appName: "Oasis", appLogoUrl: `${publicEnv.appUrl}/brand/oasis-mark.svg` }));
+  connectors.push(coinbaseWallet({ appName: "Oasis", appLogoUrl: `${publicEnv.appUrl}/brand/oasis-app-icon.png` }));
   return connectors;
 }
 

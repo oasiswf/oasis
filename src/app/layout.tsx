@@ -42,7 +42,6 @@ export const metadata: Metadata = {
     title: "Oasis — Fractional RWA Pools on Elysium",
     description,
   },
-  icons: { icon: "/brand/oasis-mark.svg" },
   robots: { index: true, follow: true },
 };
 

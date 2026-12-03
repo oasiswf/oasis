@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { OasisLogo } from "@/components/brand/oasis-logo";
+import { OasisLockup } from "@/components/brand/oasis-logo";
 import { ElysiumBadge } from "@/components/ui/primitives";
 import { ELYSIUM_CHAIN_ID, explorer } from "@/lib/chains/elysium";
 import { publicEnv } from "@/lib/env";
@@ -62,8 +62,8 @@ export function Footer() {
       <div className="relative container-oasis">
         <div className="grid gap-10 pt-16 pb-12 sm:grid-cols-3 md:grid-cols-[1.5fr_repeat(5,1fr)]">
           <div className="max-w-xs sm:col-span-3 md:col-span-1">
-            <OasisLogo />
-            <p className="mt-5 font-display text-[22px] leading-snug text-foreground">The market for rare assets on Elysium.</p>
+            <OasisLockup width={132} />
+            <p className="mt-4 font-display text-[22px] leading-snug text-foreground">The market for rare assets on Elysium.</p>
             <p className="mt-3 text-[12.5px] leading-relaxed text-muted-strong">Curated real-world assets. Fractional onchain ownership.</p>
             <ElysiumBadge className="mt-5" />
           </div>
