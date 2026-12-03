@@ -221,6 +221,15 @@ The test suite has 79 tests, including 27 for the Quantum Shield (tampered desti
 
 ### Deployment (never automatic)
 
+**Live on Elysium (chain 99901):**
+
+| Contract | Address | Block | Tx |
+|---|---|---|---|
+| `OasisPoolFactory` | `0x29FA12274E8307a93A9989361f06db9ab69CaCac` | 16466960 | `0x9144900e6f92b5bdd6d6107c2b12fefe30ec8991faeba809be1aa160b2c176f7` |
+
+Admin (`DEFAULT_ADMIN_ROLE` + `POOL_CREATOR_ROLE`): `0x5AcC33640Ba24a23f0e5eC1D509b277Efb72EEdd` (an EOA; move roles to a Safe with `grantRole` then `renounceRole`). Runtime bytecode matches this repo's build. No pools created yet. **Unaudited.**
+
+
 The scripts abort unless connected to chain **99901**. Broadcasting to Elysium additionally requires `CONFIRM_ELYSIUM_MAINNET=I_UNDERSTAND`. Run without `--broadcast` first: forge simulates and prints the deployer, chain ID, admin, treasury, target, minimum and resulting addresses.
 
 ```bash
